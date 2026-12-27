@@ -6,13 +6,13 @@ Dashboard satu halaman untuk memahami pola penyewaan **Capital Bikeshare**, memb
 
 ## Link pengumpulan
 
-- Repository tujuan: [gery04/Tugas-Visdat](https://github.com/gery04/Tugas-Visdat). **Source PedalCast belum diunggah.**
-- Deployment Vercel: belum diterbitkan.
+- Repository GitHub: [gery04/Tugas-Visdat](https://github.com/gery04/Tugas-Visdat).
+- Aplikasi Vercel: [PedalCast — Proyeksi Permintaan Sepeda](https://tugas-visdat-ecru.vercel.app/).
 - [Screenshot desktop](screenshots/dashboard-desktop.png).
 - [Screenshot smartphone, emulasi browser 390px](screenshots/dashboard-mobile.png).
 - [Screenshot viewport 360px](screenshots/dashboard-360px.png).
 
-Status ini akan diperbarui hanya setelah URL berhasil diterbitkan dan diperiksa. Screenshot dihasilkan dari server lokal. Akun tujuan adalah milik Gery, bukan akun Rasyid yang tersimpan di CLI. Unggahan browser tertahan karena pengamatan jendela tidak konsisten dengan target GitHub; tidak ada commit atau deployment yang dibuat.
+Screenshot dihasilkan dari aplikasi yang berjalan pada server lokal; tampilan smartphone menggunakan emulasi browser.
 
 ## Dataset dan atribusi
 
@@ -59,42 +59,6 @@ Validasi dilakukan **rolling origin satu bulan**, April–Desember 2012: pada se
 
 Pita rentang dihitung sebagai `proyeksi × (1 ± q90)`, dengan `q90` persentil ke-90 (nearest rank) dari sembilan galat relatif absolut. Nilainya sekitar **48,05%**. **Pita ini bukan interval kepercayaan terkalibrasi; cakupan prediksi 90% tidak dijamin.** Rentang memakai pendekatan sederhana yang simetris terhadap prediksi, sementara galat validasi berpenyebut aktual. Model belum memasukkan cuaca masa depan, peristiwa khusus, atau perubahan operasional. Dashboard adalah simulasi historis untuk pembelajaran, bukan prakiraan kondisi terkini.
 
-## Menjalankan lokal
-
-Memerlukan **Node.js 22 atau lebih baru**.
-
-```sh
-cd Joki/geranada
-npm start
-```
-
-Buka **http://localhost:4186**. Jangan memakai `file://` karena dataset dimuat dengan `fetch` dan aplikasi menggunakan modul JavaScript. `npm install` tidak diperlukan untuk menjalankan aplikasi; hanya diperlukan untuk pengujian browser.
-
-## Pengujian
-
-```sh
-npm test
-npm install
-# Jalankan npm start di terminal terpisah.
-npm run test:browser
-```
-
-Pengujian browser memakai Google Chrome terpasang. Untuk menguji deployment, set variabel `DASHBOARD_URL` ke URL aplikasi sebelum menjalankan pengujian. Pengujian menghasilkan screenshot secara otomatis.
-
-Hasil lokal: **5 pengujian data dan 12 pemeriksaan browser lulus**. Cakupan: integritas snapshot, konservasi total agregasi, rumus proyeksi, skenario, validasi tanpa kebocoran masa depan, rentang, parser invalid, tiga canvas, tabel, filter, persistensi URL, isi ekspor CSV, pemulihan fetch gagal, kontras teks DOM WCAG AA pada tampilan awal, dan tidak ada galat JavaScript. Ukuran yang diperiksa: desktop **1440 × 1100**, mobile **390 × 844**, dan **360 × 800**. Pengujian viewport merupakan emulasi browser; pengujian smartphone fisik masih perlu dilakukan.
-
-Tampilan memakai palet indigo dan violet, fokus keyboard yang terlihat, radio group berlabel, skip link, tabel alternatif, serta `prefers-reduced-motion`. Pita/garis dibedakan dengan isi, pola putus-putus, dan label. Tabel dapat digulir horizontal pada ponsel.
-
-## Deployment GitHub dan Vercel
-
-Upload **isi folder `Joki/geranada`** ke repository GitHub tersendiri. Jika memakai repository yang memuat seluruh workspace ini, pilih **Root Directory `Joki/geranada`** di Vercel.
-
-1. Buat repository GitHub baru, lalu upload source beserta `data/`, `vendor/`, `assets/`, README, dan screenshot. Jangan mengunggah `.vercel/`, `node_modules/`, atau kredensial.
-2. Pada Vercel, pilih **Add New → Project → Import Git Repository** dan repository yang dibuat.
-3. Framework preset: **Other**; Build Command: kosong/nonaktif; Output Directory: **`.`**. Konfigurasi tersedia dalam `vercel.json`.
-4. Deploy, buka URL produksi, periksa tiga grafik, skenario, filter tahun, tabel, dan unduhan.
-5. Jalankan pengujian browser terhadap URL produksi, buka pula dari browser smartphone fisik, lalu perbarui link dan screenshot pengumpulan.
-
 ## Struktur
 
 ```text
@@ -114,4 +78,5 @@ vercel.json             Konfigurasi hosting statis
 ```
 
 Chart.js: [MIT](vendor/Chart.js.LICENSE.md). Instrument Sans: [SIL OFL](assets/InstrumentSans-OFL.txt). Referensi publikasi dataset: Fanaee-T, H. & Gama, J., *Event labeling combining ensemble detectors and background knowledge*, DOI [10.1007/s13748-013-0040-3](https://doi.org/10.1007/s13748-013-0040-3).
+
 
