@@ -1,0 +1,17 @@
+{
+  "title": "Bike Sharing — daily observations",
+  "author": "Hadi Fanaee-T",
+  "publisher": "UCI Machine Learning Repository",
+  "url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+  "archive": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+  "doi": "10.24432/C5W894",
+  "license": "CC BY 4.0",
+  "downloaded": "2026-12-27",
+  "file": "day.csv",
+  "sha256": "A6BCF826782D3C0FBFDCBEEAD17CD0884185A0DAFE8FF10CD48A874EE7BA18BE",
+  "rows": 731,
+  "columns": 16,
+  "start": "2011-01-01",
+  "end": "2012-12-31",
+  "transform": "None; copied unchanged from the UCI archive. Dashboard aggregates daily counts by month in memory."
+}

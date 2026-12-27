@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E1B4B">
+  <meta name="description" content="Dashboard permintaan sepeda Capital Bikeshare dengan data UCI, visualisasi historis, dan simulasi proyeksi musiman.">
+  <title>PedalCast — Proyeksi Permintaan Sepeda</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+  <script src="vendor/chart.umd.js" defer></script><script src="app.js" type="module"></script>
+</head>
+<body>
+<a href="#main" class="skip">Lewati ke konten</a>
+<aside class="sidebar">
+  <a class="brand" href="./"><img src="favicon.svg" width="35" height="35" alt=""><span>PedalCast<span class="brand-dot">.</span><small>DEMAND INTELLIGENCE</small></span></a>
+  <div class="workspace-label"><span class="workspace-icon" aria-hidden="true">C</span><span>Capital Bikeshare<small>Washington, D.C.</small></span><span class="workspace-check" aria-hidden="true">✓</span></div>
+  <p class="nav-caption">RUANG ANALISIS</p>
+  <nav aria-label="Navigasi utama">
+    <a class="nav-link active" href="#ringkasan"><span aria-hidden="true">◫</span> Ringkasan</a>
+    <a class="nav-link" href="#proyeksi"><span aria-hidden="true">↗</span> Proyeksi permintaan</a>
+    <a class="nav-link" href="#pola"><span aria-hidden="true">◷</span> Pola &amp; komposisi</a>
+    <a class="nav-link" href="#data"><span aria-hidden="true">▤</span> Eksplorasi data</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="source-symbol" aria-hidden="true">◎</div><strong>Data terbuka. Wawasan baru.</strong><p>731 hari perjalanan, satu perspektif ke depan.</p><a href="#metode">Tentang data &amp; model <span aria-hidden="true">↗</span></a><div class="sidebar-foot"><span class="status-dot"></span> UCI Machine Learning Repository</div></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><div>Ruang analisis <span class="slash">/</span> <strong>Ringkasan permintaan</strong></div><a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset" target="_blank" rel="noopener noreferrer">Sumber dataset <span aria-hidden="true">↗</span></a></header>
+  <main id="main">
+    <section class="page-heading" id="ringkasan"><div><h1>Permintaan sepeda,<br class="mobile-break"> selangkah ke depan<span>.</span></h1><p class="subtitle">Memahami pola penyewaan. Memetakan permintaan berikutnya.</p></div><a class="button secondary" href="#data"><span aria-hidden="true">▤</span> Lihat data</a></section>
+    <div class="model-strip"><span><span class="model-icon" aria-hidden="true">✧</span> Seasonal Growth <b>v1.0</b></span><span>Data aktual <strong>Jan 2011 – Des 2012</strong></span><span>MAPE validasi <strong id="mape">—</strong><span class="muted"> · 9 bulan</span></span><span class="simulation-badge">Simulasi historis</span></div>
+    <div id="status" role="status" class="status-message">Memuat dataset dan menghitung proyeksi…</div>
+    <div id="error" class="error-message" role="alert" hidden><strong>Data belum berhasil dimuat.</strong><p>Pastikan aplikasi dibuka melalui server HTTP, lalu coba lagi.</p><button class="button" id="retry">Coba lagi</button></div>
+    <div id="dashboard" hidden>
+      <section class="forecast-section" aria-labelledby="forecast-title"><div class="section-line"><h2 id="forecast-title">Proyeksi awal 2013 <span class="subtle-label">/ 3 BULAN KE DEPAN</span></h2><span class="mini-note">Satuan: penyewaan, bukan orang unik</span></div><div class="forecast-cards" id="forecast-cards" aria-live="polite"></div></section>
+      <section class="panel trend-panel" id="proyeksi" aria-labelledby="trend-title">
+        <div class="panel-heading"><div><h2 id="trend-title">Melihat pola. Membaca potensi.</h2><p>Riwayat bulanan dan proyeksi musiman Januari–Maret 2013.</p></div><span class="pill"><span class="status-dot"></span> Horizon 3 bulan</span></div>
+        <div class="scenario-row"><fieldset><legend>Skenario permintaan</legend><div class="scenario-options"><label><input type="radio" name="scenario" value="conservative"><span>Konservatif <small>−10%</small></span></label><label><input type="radio" name="scenario" value="base" checked><span>Dasar <small>Baseline</small></span></label><label><input type="radio" name="scenario" value="optimistic"><span>Optimistis <small>+10%</small></span></label></div></fieldset><div class="chart-key"><span><i class="key-line actual"></i> Aktual</span><span><i class="key-line forecast"></i> Proyeksi</span><span><i class="key-band"></i> Rentang empiris 90%*</span></div></div>
+        <div class="chart-container trend-chart"><canvas id="trend-chart" role="img" aria-label="Grafik garis penyewaan aktual 2012 dan proyeksi Januari sampai Maret 2013. Angka tersedia di tabel proyeksi di bawah."></canvas></div>
+        <div class="chart-bottom"><span><span class="violet-dot"></span> <strong id="scenario-summary">Skenario dasar</strong><span id="scenario-note"></span></span><a href="#metode">Bagaimana proyeksi dihitung? <span aria-hidden="true">↗</span></a></div>
+      </section>
+      <div class="section-line patterns-heading" id="pola"><h2>Di balik permintaan</h2><label class="year-control" for="year">Tahun aktual <select id="year"><option value="2012">2012</option><option value="2011">2011</option></select></label></div>
+      <div class="detail-grid">
+        <section class="panel bar-panel" aria-labelledby="bar-title"><div class="panel-heading"><div><h2 id="bar-title">Ritme penyewaan</h2><p>Total penyewaan setiap bulan <span class="selected-year">2012</span>.</p></div><span class="chart-type">BAR CHART</span></div><div class="chart-container bar-chart"><canvas id="bar-chart" role="img" aria-label="Bar chart total penyewaan per bulan. Nilai lengkap tersedia pada tabel data aktual."></canvas></div><p class="panel-insight" id="bar-insight"></p></section>
+        <section class="panel pie-panel" aria-labelledby="pie-title"><div class="panel-heading"><div><h2 id="pie-title">Siapa yang bersepeda?</h2><p>Proporsi penyewaan <span class="selected-year">2012</span>.</p></div></div><div class="pie-body"><div class="chart-container pie-chart"><canvas id="pie-chart" role="img" aria-label="Pie chart proporsi penyewaan terdaftar dan kasual. Nilai serta persentase ditampilkan di legenda."></canvas></div><div id="pie-legend" class="pie-legend"></div></div><p class="panel-insight">Terdaftar = anggota; kasual = penyewa nonanggota.</p></section>
+      </div>
+      <section class="panel data-panel" id="data" aria-labelledby="data-title"><div class="panel-heading"><div><h2 id="data-title">Eksplorasi data aktual</h2><p>Agregasi bulanan <span class="selected-year">2012</span> · ubah tahun melalui kontrol di atas.</p></div><button class="button secondary" id="download"><span aria-hidden="true">↓</span> Unduh CSV</button></div><div class="table-scroll" tabindex="0" role="region" aria-label="Tabel data penyewaan aktual bulanan"><table><caption class="sr-only">Data penyewaan aktual per bulan pada tahun terpilih</caption><thead><tr><th scope="col">Bulan</th><th scope="col">Terdaftar</th><th scope="col">Kasual</th><th scope="col">Total penyewaan</th><th scope="col">Rata-rata / hari</th></tr></thead><tbody id="actual-table"></tbody></table></div><details class="forecast-details"><summary>Lihat angka proyeksi &amp; rentang empiris</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Tabel hasil proyeksi"><table><caption class="sr-only">Proyeksi dan rentang menurut skenario terpilih</caption><thead><tr><th scope="col">Bulan</th><th scope="col">Proyeksi</th><th scope="col">Batas bawah</th><th scope="col">Batas atas</th><th scope="col">Skenario</th></tr></thead><tbody id="forecast-table"></tbody></table></div></details></section>
+    </div>
+    <section class="method-section" id="metode"><div><h2>Proyeksi dengan konteks.</h2><p>Dataset <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset" target="_blank" rel="noopener noreferrer">UCI Bike Sharing</a> berisi 731 observasi harian Capital Bikeshare, 2011–2012. Dashboard ini adalah simulasi perencanaan berbasis data historis, bukan ramalan kondisi saat ini.</p><a class="text-link" href="data/day.csv" download>Unduh dataset asli <span aria-hidden="true">↓</span></a></div><div class="method-notes"><p><strong>01 <span>Musiman + pertumbuhan</span></strong>Nilai bulan yang sama tahun lalu dikalikan rasio total tiga bulan terakhir terhadap tiga bulan yang sama setahun sebelumnya. Skenario ±10% adalah asumsi eksplorasi.</p><p><strong>02 <span>Validasi yang dapat diperiksa</span></strong>MAPE dihitung dengan validasi maju satu bulan, April–Desember 2012 (9 titik), tanpa memakai data masa depan pada setiap prediksi.</p><p><strong>03 <span>Rentang, bukan kepastian</span></strong>*Pita = proyeksi ± persentil ke-90 galat relatif absolut validasi. Ini rentang empiris ilustratif, bukan interval kepercayaan terkalibrasi. Cakupan 90% dan akurasi horizon 3 bulan belum dijamin.</p></div></section>
+    <footer><span><strong>PedalCast.</strong> Data hari ini, perspektif esok.</span><span>HTML · CSS · JavaScript · Chart.js <span class="footer-separator">/</span> Dataset: UCI · CC BY 4.0</span></footer>
+  </main>
+</div>
+</body>
+</html>
+
